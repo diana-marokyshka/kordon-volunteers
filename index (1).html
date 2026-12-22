@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Анкета волонтера · KORDON RACE</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* ====== НАЛАШТУВАННЯ (можна міняти) ====== */
+  :root{--bg:#1d1d1d;--card:#262626;--line:#3a3a3a;--gold:#b39931;--gold2:#cdb24a;--text:#f2f2f2;--muted:#a8a8a8;--err:#e06c5a}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;font-size:16px;line-height:1.45;-webkit-text-size-adjust:100%}
+  .wrap{max-width:560px;margin:0 auto;padding:20px 16px 40px}
+  .hero{padding:8px 4px 18px}
+  .eyebrow{font-family:Unbounded,sans-serif;font-weight:700;font-size:12px;letter-spacing:.14em;color:var(--gold)}
+  h1{font-family:Unbounded,sans-serif;font-weight:900;font-size:28px;line-height:1.05;margin:8px 0 10px}
+  h1 span{color:var(--gold)}
+  .hero p{margin:0;color:var(--muted);font-size:15px}
+  .tg{display:flex;align-items:center;gap:10px;margin-top:14px;padding:10px 14px;border-radius:14px;background:rgba(179,153,49,.12);color:var(--gold2);font-weight:700;font-size:14px}
+  .card{background:var(--card);border-radius:20px;padding:18px 16px;margin-top:12px}
+  .card.hidden{display:none}
+  label.q,.q{display:block;font-weight:800;font-size:16px;margin-bottom:4px}
+  .req{color:var(--gold)}
+  .hint{color:var(--muted);font-size:13.5px;margin:0 0 10px}
+  .hint b{color:var(--text)}
+  input[type=text],input[type=tel],input[type=date],input[type=url],textarea{width:100%;background:#1d1d1d;border:1.5px solid var(--line);border-radius:12px;color:var(--text);font:inherit;padding:12px 14px;outline:none;-webkit-appearance:none;appearance:none}
+  input:focus,textarea:focus{border-color:var(--gold)}
+  textarea{min-height:96px;resize:vertical}
+  input[type=date]{color-scheme:dark;min-height:48px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+  .field+.field{margin-top:16px}
+  .field.hidden{display:none}
+  .opts{display:flex;flex-direction:column;gap:8px}
+  .opts.inline{flex-direction:row;flex-wrap:wrap}
+  .opt{display:flex;align-items:center;gap:12px;padding:13px 14px;border:1.5px solid var(--line);border-radius:14px;cursor:pointer;user-select:none;font-weight:700;-webkit-tap-highlight-color:transparent}
+  .opts.inline .opt{flex:1 1 0;justify-content:center}
+  .opt.on{border-color:var(--gold);background:rgba(179,153,49,.14);color:var(--gold2)}
+  .rank{width:30px;height:30px;flex:0 0 30px;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:Unbounded,sans-serif;font-size:13px;color:var(--muted)}
+  .opt.on .rank{background:var(--gold);border-color:var(--gold);color:#1d1d1d}
+  .opt small{display:block;font-weight:600;color:var(--muted);font-size:13px}
+  .warn{display:none;margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(224,108,90,.12);color:#f0a497;font-size:14px}
+  .consent{font-size:14px;color:var(--muted)}
+  .consent ol{padding-left:20px;margin:8px 0 12px}
+  .consent a{color:var(--gold2)}
+  .check{display:flex;gap:12px;align-items:flex-start;font-weight:700;color:var(--text);cursor:pointer}
+  .check input{width:22px;height:22px;accent-color:var(--gold);flex:0 0 22px;margin-top:1px}
+  .err{color:var(--err);font-size:13px;margin-top:6px;display:none}
+  .bad .err{display:block}
+  .bad input,.bad textarea{border-color:var(--err)}
+  button.send{width:100%;margin-top:18px;border:0;border-radius:999px;background:var(--gold);color:#1d1d1d;font-family:Unbounded,sans-serif;font-weight:900;font-size:16px;padding:17px;cursor:pointer}
+  button.send:active{background:var(--gold2)}
+  .counter{text-align:right;font-size:12px;color:var(--muted);margin-top:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="eyebrow">KORDON RACE · ВОЛОНТЕРИ</div>
+    <h1>Анкета <span>волонтера</span></h1>
+    <p>Займе 3 хвилини. Усе спілкування буде в Telegram, тому твій профіль ми вже бачимо.</p>
+    <div class="tg" id="tgbox">✓ <span id="tgname">Telegram підтверджено</span></div>
+  </div>
+
+  <form id="f" novalidate>
+
+    <div class="card">
+      <div class="row2">
+        <div class="field" data-req="fn"><label class="q">Ім'я <span class="req">*</span></label><input type="text" id="fn" maxlength="40" autocomplete="given-name"><div class="err">Вкажи ім'я</div></div>
+        <div class="field" data-req="ln" style="margin-top:0"><label class="q">Прізвище <span class="req">*</span></label><input type="text" id="ln" maxlength="40" autocomplete="family-name"><div class="err">Вкажи прізвище</div></div>
+      </div>
+      <div class="field" data-req="bd">
+        <label class="q">Дата народження <span class="req">*</span></label>
+        <p class="hint">Самостійно волонтерити можуть особи <b>від 16 років</b>. Якщо тобі менше, участь можлива <b>лише в супроводі когось із батьків</b> або опікунів (вони також мають заповнити анкету).</p>
+        <input type="date" id="bd" min="1940-01-01">
+        <div class="err">Вкажи дату народження</div>
+        <div class="warn" id="under16">Тобі менше 16 років: на заході з тобою має бути хтось із батьків або опікунів, і вони теж заповнюють анкету.</div>
+      </div>
+      <div class="field hidden" data-req="guard" id="guardField">
+        <label class="q">Хто з батьків чи опікунів буде з тобою в день заходу? <span class="req">*</span></label>
+        <p class="hint">Ім'я, прізвище, ким тобі доводиться і номер телефону.</p>
+        <input type="text" id="guard" maxlength="120" placeholder="Напр.: Олена Коваль, мама, +380…">
+        <div class="err">Вкажи, хто буде з тобою</div>
+      </div>
+      <div class="field" data-req="ph">
+        <label class="q">Номер телефону <span class="req">*</span></label>
+        <input type="tel" id="ph" maxlength="20" placeholder="+380 __ ___ __ __" autocomplete="tel">
+        <div class="err">Вкажи номер у форматі +380…</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="field" data-req="exp">
+        <label class="q">Чи маєш досвід волонтерства? <span class="req">*</span></label>
+        <p class="hint">Особливо на схожих заходах. Наприклад: «Працював на реєстрації на марафоні у 2025 році», «Допомагала судити шкільні змагання», «Досвіду немає, але швидко вчуся».</p>
+        <textarea id="exp" maxlength="400"></textarea>
+        <div class="counter" data-for="exp"></div>
+        <div class="err">Напиши хоча б 20 символів</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="field" data-req="media">
+        <label class="q">Бажаєш знімати фото чи відео заходу? <span class="req">*</span></label>
+        <p class="hint">Лише за наявності <b>власного фотоапарата</b>. Якщо тебе цікавлять інші ролі (суддя на перешкодах, реєстрація та нагородження, камера схову), обирай <b>«Ні»</b>.</p>
+        <div class="opts inline" data-group="media">
+          <div class="opt" data-v="так">Так</div>
+          <div class="opt" data-v="ні">Ні</div>
+        </div>
+        <div class="err">Обери варіант</div>
+      </div>
+    </div>
+
+    <!-- Гілка «Так»: фото/відео -->
+    <div class="card hidden" id="branchMedia">
+      <div class="field" data-req="shoot">
+        <label class="q">Що будеш знімати? <span class="req">*</span></label>
+        <div class="opts inline" data-group="shoot">
+          <div class="opt" data-v="Фото">Фото</div>
+          <div class="opt" data-v="Відео">Відео</div>
+          <div class="opt" data-v="Фото і відео">Обидва</div>
+        </div>
+        <div class="err">Обери варіант</div>
+      </div>
+      <div class="field" data-req="cam">
+        <label class="q">Який у тебе фотоапарат? <span class="req">*</span></label>
+        <input type="text" id="cam" maxlength="80" placeholder="Напр.: Canon R6, Sony a6400">
+        <div class="err">Вкажи модель</div>
+      </div>
+      <div class="field" data-req="lens">
+        <label class="q">Які є об'єктиви? <span class="req">*</span></label>
+        <input type="text" id="lens" maxlength="120" placeholder="Напр.: 24–70 f/2.8, 50 f/1.8">
+        <div class="err">Вкажи об'єктиви</div>
+      </div>
+      <div class="field" data-req="pf">
+        <label class="q">Приклади робіт <span class="req">*</span></label>
+        <p class="hint">Посилання на Instagram, портфоліо чи Google Диск з фото або відео.</p>
+        <input type="url" id="pf" maxlength="200" placeholder="https://">
+        <div class="err">Додай посилання на свої роботи</div>
+      </div>
+    </div>
+
+    <!-- Гілка «Ні»: пріоритети -->
+    <div class="card hidden" id="branchRoles">
+      <div class="field" data-req="roles">
+        <label class="q">Розстав пріоритети напрямків <span class="req">*</span></label>
+        <p class="hint">Натискай у порядку бажання: перший — найбажаніший. Кількість місць на деяких позиціях обмежена. Якщо на якусь функцію буде великий попит, ми залучимо тебе до наступного пріоритету, щоб ти все одно був у команді 💛</p>
+        <div class="opts" id="roles">
+          <div class="opt" data-v="Суддя на перешкодах"><div class="rank"></div><div>Суддя на перешкодах<small>Стежиш за правилами проходження перешкоди</small></div></div>
+          <div class="opt" data-v="Реєстрація та нагородження"><div class="rank"></div><div>Реєстрація та нагородження<small>Стартові пакети, браслети, медалі на фініші</small></div></div>
+          <div class="opt" data-v="Камера схову"><div class="rank"></div><div>Камера схову<small>Приймаєш і видаєш речі учасників</small></div></div>
+        </div>
+        <div class="err">Признач усі три пріоритети</div>
+      </div>
+    </div>
+
+    <div class="card hidden" id="whyCard">
+      <div class="field" data-req="why">
+        <label class="q" id="whyLabel">Чому ти обрав(ла) саме цей напрямок як 1-й пріоритет? <span class="req">*</span></label>
+        <p class="hint">Коротко напиши, чому вважаєш, що найкраще впораєшся саме з цією роллю.</p>
+        <textarea id="why" maxlength="400"></textarea>
+        <div class="counter" data-for="why"></div>
+        <div class="err">Напиши хоча б 20 символів</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="field" data-req="mont">
+        <label class="q">Чи можеш допомогти з монтажем перешкод? <span class="req">*</span></label>
+        <div class="opts inline" data-group="mont">
+          <div class="opt" data-v="так">Так</div>
+          <div class="opt" data-v="ні">Ні</div>
+        </div>
+        <div class="err">Обери варіант</div>
+      </div>
+    </div>
+
+    <div class="card consent">
+      <div class="q" style="color:var(--text)">Надсилаючи анкету, ти:</div>
+      <ol>
+        <li>Даєш згоду на обробку персональних даних для цілей волонтерської діяльності відповідно до законодавства.</li>
+        <li>Даєш згоду на використання свого зображення: на сайті kordonrace.com, у медіа та соцмережах, у рекламних матеріалах забігу, інформаційних бюлетенях і матеріалах для спонсорів та партнерів KORDON RACE.</li>
+        <li>Приймаєш <a href="#" id="rulesLink">правила волонтерства KORDON RACE</a> і зобов'язуєшся їх дотримуватися.</li>
+      </ol>
+      <div class="field" data-req="ok">
+        <label class="check"><input type="checkbox" id="ok"> Погоджуюсь з усім вище</label>
+        <div class="err">Потрібна твоя згода</div>
+      </div>
+    </div>
+
+    <button type="submit" class="send">Надіслати анкету</button>
+  </form>
+</div>
+
+<script>
+  /* ====== НАЛАШТУВАННЯ ====== */
+  const RULES_URL = 'https://kordonrace.com/';   // ← вставте посилання на правила волонтерства
+
+  const tg = window.Telegram && Telegram.WebApp;
+  if (tg) { tg.ready(); tg.expand(); try { tg.setHeaderColor('#1d1d1d'); tg.setBackgroundColor('#1d1d1d'); } catch (e) {} }
+  const u = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
+  if (u) {
+    document.getElementById('tgname').textContent = 'Telegram: ' + (u.username ? '@' + u.username : u.first_name);
+    if (u.first_name) document.getElementById('fn').value = u.first_name;
+    if (u.last_name) document.getElementById('ln').value = u.last_name;
+  } else {
+    document.getElementById('tgbox').style.display = 'none';
+  }
+  const rl = document.getElementById('rulesLink');
+  rl.href = RULES_URL;
+  rl.addEventListener('click', e => { if (tg && tg.openLink) { e.preventDefault(); tg.openLink(RULES_URL); } });
+
+  const state = { media: '', shoot: '', mont: '', roles: [] };
+  const $ = id => document.getElementById(id);
+
+  // одиночний вибір
+  document.querySelectorAll('[data-group]').forEach(g => {
+    g.addEventListener('click', e => {
+      const o = e.target.closest('.opt'); if (!o) return;
+      g.querySelectorAll('.opt').forEach(x => x.classList.toggle('on', x === o));
+      state[g.dataset.group] = o.dataset.v;
+      if (g.dataset.group === 'media') updateBranch();
+      clearBad(g.closest('.field'));
+      haptic();
+    });
+  });
+
+  // ранжування пріоритетів
+  $('roles').addEventListener('click', e => {
+    const o = e.target.closest('.opt'); if (!o) return;
+    const v = o.dataset.v, i = state.roles.indexOf(v);
+    if (i >= 0) state.roles.splice(i); else state.roles.push(v);
+    $('roles').querySelectorAll('.opt').forEach(x => {
+      const k = state.roles.indexOf(x.dataset.v);
+      x.classList.toggle('on', k >= 0);
+      x.querySelector('.rank').textContent = k >= 0 ? k + 1 : '';
+    });
+    clearBad($('roles').closest('.field'));
+    haptic();
+  });
+
+  function updateBranch() {
+    const yes = state.media === 'так';
+    $('branchMedia').classList.toggle('hidden', !yes);
+    $('branchRoles').classList.toggle('hidden', yes);
+    $('whyCard').classList.remove('hidden');
+    $('whyLabel').firstChild.textContent = yes
+      ? 'Чому хочеш знімати саме KORDON RACE? '
+      : 'Чому ти обрав(ла) саме цей напрямок як 1-й пріоритет? ';
+  }
+
+  $('bd').addEventListener('change', () => {
+    const a = age($('bd').value);
+    const minor = a !== null && a < 16;
+    $('under16').style.display = minor ? 'block' : 'none';
+    $('guardField').classList.toggle('hidden', !minor);
+  });
+
+  const MIN = 20;
+  document.querySelectorAll('.counter').forEach(c => {
+    const el = $(c.dataset.for);
+    const upd = () => {
+      const n = el.value.trim().length;
+      c.textContent = n < MIN ? 'ще ' + (MIN - n) + ' симв.' : n + ' / 400';
+    };
+    el.addEventListener('input', upd); upd();
+  });
+  function age(s) {
+    if (!s) return null;
+    const b = new Date(s), n = new Date();
+    let a = n.getFullYear() - b.getFullYear();
+    if (n < new Date(n.getFullYear(), b.getMonth(), b.getDate())) a--;
+    return a;
+  }
+
+  document.querySelectorAll('input,textarea').forEach(el => el.addEventListener('input', () => clearBad(el.closest('.field'))));
+  function clearBad(f) { if (f) f.classList.remove('bad'); }
+  function haptic() { try { tg.HapticFeedback.selectionChanged(); } catch (e) {} }
+
+  $('f').addEventListener('submit', e => {
+    e.preventDefault();
+    const t = id => $(id).value.trim();
+    const yes = state.media === 'так';
+    const checks = {
+      fn: !!t('fn'), ln: !!t('ln'), bd: !!t('bd'),
+      ph: t('ph').replace(/\D/g, '').length >= 10,
+      exp: t('exp').length >= MIN, media: !!state.media, mont: !!state.mont,
+      why: t('why').length >= MIN, ok: $('ok').checked
+    };
+    const a = age(t('bd'));
+    const minor = a !== null && a < 16;
+    if (minor) checks.guard = t('guard').length >= 3;
+    if (yes) { checks.shoot = !!state.shoot; checks.cam = !!t('cam'); checks.lens = !!t('lens'); checks.pf = t('pf').length >= 5; }
+    else if (state.media) { checks.roles = state.roles.length === 3; }
+
+    let first = null;
+    Object.keys(checks).forEach(k => {
+      const f = document.querySelector('[data-req="' + k + '"]');
+      if (!f) return;
+      f.classList.toggle('bad', !checks[k]);
+      if (!checks[k] && !first) first = f;
+    });
+    if (first) {
+      first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      try { tg.HapticFeedback.notificationOccurred('error'); } catch (e) {}
+      return;
+    }
+
+    const data = {
+      v: 1, fn: t('fn'), ln: t('ln'), bd: t('bd'), ph: t('ph'), guard: minor ? t('guard') : '',
+      exp: t('exp'), media: state.media,
+      shoot: yes ? state.shoot : '', cam: yes ? t('cam') : '', lens: yes ? t('lens') : '', pf: yes ? t('pf') : '',
+      roles: yes ? [] : state.roles,
+      why: t('why'), mont: state.mont, ok: 1
+    };
+    if (tg && tg.sendData) {
+      tg.sendData(JSON.stringify(data));   // дані йдуть боту, вікно закривається
+    } else {
+      alert('Відкрий анкету через кнопку «📝 Анкета» в боті KORDON RACE');
+    }
+  });
+</script>
+</body>
+</html>
